@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ──────────────────────────────── */
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --gold: #E8A020;
+  --gold-light: #F5C76A;
+  --blue: #004B8D;
+  --blue-light: #0066BB;
+  --navy-950: #050A14;
+  --navy-900: #0A0F1E;
+  --navy-800: #0D1529;
+  --glass: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.08);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-inter);
+  background: var(--navy-900);
+  color: #E2E8F0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Animated Background ────────────────────────────────── */
+.bg-animated {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,75,141,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(232,160,32,0.08) 0%, transparent 60%),
+    linear-gradient(160deg, #050A14 0%, #0A0F1E 50%, #0D1A35 100%);
+  min-height: 100vh;
+}
+
+/* ─── Glass Morphism ─────────────────────────────────────── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.glass-hover {
+  transition: all 0.3s ease;
+}
+.glass-hover:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg, rgba(232,160,32,0.12) 0%, rgba(232,160,32,0.05) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(232,160,32,0.2);
+  border-radius: 16px;
+}
+
+.glass-blue {
+  background: linear-gradient(135deg, rgba(0,75,141,0.2) 0%, rgba(0,75,141,0.08) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,102,187,0.2);
+  border-radius: 16px;
+}
+
+/* ─── Gold Gradient Text ─────────────────────────────────── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F5C76A 0%, #E8A020 50%, #D4880A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #1D4ED8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Circular Timer ─────────────────────────────────────── */
+.timer-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 8;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ─── Chat ───────────────────────────────────────────────── */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.02); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+.animate-typing-dot {
+  animation: typing 1.2s ease-in-out infinite;
+}
+.animate-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.animate-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.timer-running .timer-ring-progress {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+/* ─── Leaderboard ────────────────────────────────────────── */
+.rank-1 { background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.05) 100%); border-color: rgba(255,215,0,0.3); }
+.rank-2 { background: linear-gradient(135deg, rgba(192,192,192,0.12) 0%, rgba(192,192,192,0.04) 100%); border-color: rgba(192,192,192,0.25); }
+.rank-3 { background: linear-gradient(135deg, rgba(205,127,50,0.15) 0%, rgba(205,127,50,0.05) 100%); border-color: rgba(205,127,50,0.3); }
+
+/* ─── Recharts Tooltip Override ──────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13,21,41,0.95) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* ─── Focus Rating Stars ─────────────────────────────────── */
+.star-btn {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.star-btn:hover { transform: scale(1.2); }
+
+/* ─── Heatmap ────────────────────────────────────────────── */
+.heatmap-cell {
+  transition: all 0.2s ease;
+  border-radius: 3px;
+}
+.heatmap-cell:hover { transform: scale(1.3); z-index: 10; }
